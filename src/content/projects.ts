@@ -239,6 +239,35 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: "barkley",
+    name: "Barkley",
+    stack: ["Swift", "AppKit", "SwiftUI"],
+    category: "Developer tools",
+    href: "https://github.com/Abdulbaxit/barkley",
+    tag: "Open source · macOS",
+    visual: { kind: "diagram", diagram: "barkley" },
+    caseStudy: {
+      summary:
+        "A macOS app that puts a little robot on the MacBook Touch Bar: Claude Code's status, its permission prompts and questions, and buttons for the app you're using.",
+      role: "Personal project · open source",
+      problem:
+        "Claude Code works for minutes at a time and stops to ask for permission, so you keep switching windows to check on it. The Touch Bar sits right under your hands and was showing nothing useful. Barkley turns it into Claude's status line and an answer box, without leaving the app you're in.",
+      built: [
+        "A Swift and AppKit menu-bar app, built with the Command Line Tools alone, with a SwiftUI settings window",
+        "Claude Code hooks that post to a local server behind a private token, where permission prompts and multiple-choice questions wait for an answer from the Touch Bar",
+        "A bar over every app through private Touch Bar APIs, and haptic clicks through the trackpad's Taptic Engine, both loaded at runtime",
+        "A vector robot whose face and whole body animate with Claude's state and follow a finger along the bar",
+        "Buttons that change with the app in front, including site-aware ones for YouTube in Chrome, and widgets for git, Docker, pull request checks and music",
+        "Brightness and volume through Core Audio and DisplayServices, and 18 interface sounds synthesised in code",
+      ],
+      results: [
+        "Released as v0.4.0: one download for Intel and Apple silicon, and a Homebrew cask",
+        "Claude Code's prompts answered from the Touch Bar, without switching windows",
+        "Open source under the MIT licence",
+      ],
+    },
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {

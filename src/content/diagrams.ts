@@ -602,6 +602,144 @@ export const diagrams = {
       },
     ],
   },
+  barkley: {
+    id: "barkley",
+    alt: "Barkley architecture: Claude Code's hooks post each event to a local server on the Mac, which reads the session transcript and updates a robot and status on the Touch Bar over every app; when Claude needs you, the trackpad clicks, you answer on the Touch Bar, and the answer goes back to Claude Code as the hook's reply.",
+    playLabel: "Answer a prompt",
+    labels: [
+      {
+        x: 400,
+        y: 86,
+        text: "Claude Code asks for permission, and you answer from the Touch Bar.",
+        kind: "caption",
+      },
+    ],
+    nodes: [
+      {
+        id: "claude",
+        x: 34,
+        y: 190,
+        w: 150,
+        h: 92,
+        title: "Claude Code",
+        titleSize: 17,
+        lines: ["hooks"],
+        detail:
+          "Claude Code runs Barkley's hook script at each step: a prompt, a tool call, a failure, a question, the end of a turn.",
+      },
+      {
+        id: "server",
+        x: 236,
+        y: 176,
+        w: 170,
+        h: 120,
+        title: "Local server",
+        titleSize: 17,
+        lines: ["127.0.0.1 · token", "holds prompts"],
+        tone: "accent",
+        detail:
+          "A small HTTP server that only listens on the Mac, behind a token only your user can read. Permission prompts and questions wait here for your answer.",
+      },
+      {
+        id: "touchbar",
+        x: 462,
+        y: 176,
+        w: 170,
+        h: 120,
+        title: "Touch Bar",
+        titleSize: 17,
+        lines: ["private DFR APIs", "robot · buttons"],
+        detail:
+          "Barkley's bar sits over every app through the same private calls MTMR and Pock use: the robot, Claude's status, and the answer buttons.",
+      },
+      {
+        id: "trackpad",
+        x: 660,
+        y: 190,
+        w: 118,
+        h: 92,
+        title: "Trackpad",
+        lines: ["Taptic Engine"],
+        detail:
+          "The Touch Bar has no motor of its own, so Barkley clicks the trackpad's Taptic Engine instead.",
+      },
+      {
+        id: "transcript",
+        x: 236,
+        y: 350,
+        w: 170,
+        h: 96,
+        title: "Transcript",
+        lines: ["latest line", "context used"],
+        detail:
+          "Barkley reads only the end of the session's transcript, for Claude's latest line and how full its context is.",
+      },
+      {
+        id: "you",
+        x: 462,
+        y: 350,
+        w: 170,
+        h: 96,
+        title: "You",
+        lines: ["tap · hold · slide"],
+        detail:
+          "You answer with a tap on the Touch Bar, without leaving the app you're in.",
+      },
+    ],
+    edges: [
+      { id: "claude-server", d: "M184 236 H226", tone: "accent" },
+      { id: "server-touchbar", d: "M406 236 H452", tone: "accent" },
+      { id: "touchbar-trackpad", d: "M632 236 H650" },
+      { id: "server-transcript", d: "M321 296 V340" },
+      { id: "touchbar-you", d: "M547 296 V340" },
+      {
+        id: "you-claude",
+        d: "M547 446 V470 H109 V292",
+        tone: "faint",
+        dashed: true,
+      },
+    ],
+    flow: [
+      {
+        node: "claude",
+        caption: "Claude Code wants to run a command and asks for permission.",
+      },
+      {
+        node: "server",
+        edges: ["claude-server"],
+        caption:
+          "Its hook posts the request to Barkley's server, which holds it.",
+      },
+      {
+        node: "transcript",
+        edges: ["server-transcript"],
+        caption:
+          "Barkley reads Claude's latest line and how full its context is.",
+      },
+      {
+        node: "touchbar",
+        edges: ["server-touchbar"],
+        caption:
+          "The robot turns red and Allow, Always and Deny appear over every app.",
+      },
+      {
+        node: "trackpad",
+        edges: ["touchbar-trackpad"],
+        caption: "The trackpad clicks twice, so you notice.",
+      },
+      {
+        node: "you",
+        edges: ["touchbar-you"],
+        caption: "You tap Allow on the Touch Bar.",
+      },
+      {
+        node: "claude",
+        edges: ["you-claude"],
+        caption:
+          "The answer goes back as the hook's reply, and Claude carries on.",
+      },
+    ],
+  },
 } satisfies Record<string, Diagram>;
 
 export type DiagramId = keyof typeof diagrams;
