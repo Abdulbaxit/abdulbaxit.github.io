@@ -707,17 +707,20 @@ export const diagrams = {
       {
         node: "server",
         edges: ["claude-server"],
-        caption: "Its hook posts the request to Barkley's server, which holds it.",
+        caption:
+          "Its hook posts the request to Barkley's server, which holds it.",
       },
       {
         node: "transcript",
         edges: ["server-transcript"],
-        caption: "Barkley reads Claude's latest line and how full its context is.",
+        caption:
+          "Barkley reads Claude's latest line and how full its context is.",
       },
       {
         node: "touchbar",
         edges: ["server-touchbar"],
-        caption: "The robot turns red and Allow, Always and Deny appear over every app.",
+        caption:
+          "The robot turns red and Allow, Always and Deny appear over every app.",
       },
       {
         node: "trackpad",
@@ -732,7 +735,8 @@ export const diagrams = {
       {
         node: "claude",
         edges: ["you-claude"],
-        caption: "The answer goes back as the hook's reply, and Claude carries on.",
+        caption:
+          "The answer goes back as the hook's reply, and Claude carries on.",
       },
     ],
   },
