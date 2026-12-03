@@ -258,7 +258,7 @@ export const projects: Project[] = [
         "Claude Code hooks that post to a local server behind a private token, where permission prompts and multiple-choice questions wait for an answer from the Touch Bar",
         "A bar over every app through private Touch Bar APIs, and haptic clicks through the trackpad's Taptic Engine, both loaded at runtime",
         "A vector robot whose face and whole body animate with Claude's state and follow a finger along the bar",
-        "Buttons that change with the app in front, including site-aware ones for YouTube in Chrome, and widgets for git, Docker, pull request checks and music",
+        "Buttons that change with the app in front, including site-aware ones for YouTube in Chrome and container controls in Docker Desktop, and widgets for music, clipboard history and emoji",
         "Brightness and volume through Core Audio and DisplayServices, and 18 interface sounds synthesised in code",
       ],
       results: [
