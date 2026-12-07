@@ -100,6 +100,13 @@ export const profile: Profile = {
 export const recommendations: Recommendation[] = [
   {
     quote:
+      "I collaborated with him closely and daily on product priorities and delivery. He is a proactive, dependable engineer and a pleasure to work with. His greatest strength is how he approaches problems. When an issue arose, he did not simply raise it. He came back with a well-reasoned recommendation and a clear point of view, which made decisions faster and more informed.",
+    name: "Katrina Nguyen",
+    role: "Special Projects Lead, Implement AI",
+    href: "https://www.linkedin.com/in/katrina-nguyen-467b28143/",
+  },
+  {
+    quote:
       "Basit was a valuable contributor to our work on Happy Fish, Yat Guan, and Overmugged at Voltade. He demonstrated strong problem-solving skills, a collaborative mindset, and a commitment to delivering quality work. His ability to adapt to project requirements and contribute to the team made him a great asset to our projects.",
     name: "Leonard Loo",
     role: "CEO, Voltade",
