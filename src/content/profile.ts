@@ -100,6 +100,12 @@ export const profile: Profile = {
 export const recommendations: Recommendation[] = [
   {
     quote:
+      "Abdul Basit is an excellent software engineer with strong technical knowledge and a genuinely positive attitude. I enjoyed working with him across multiple projects, each of which benefited greatly from his contributions. I believe he would be a great asset to any organization.",
+    name: "Shahzeb M",
+    role: "CEO, Techanzy",
+  },
+  {
+    quote:
       "I collaborated with him closely and daily on product priorities and delivery. He is a proactive, dependable engineer and a pleasure to work with. His greatest strength is how he approaches problems. When an issue arose, he did not simply raise it. He came back with a well-reasoned recommendation and a clear point of view, which made decisions faster and more informed.",
     name: "Katrina Nguyen",
     role: "Special Projects Lead, Implement AI",
