@@ -740,6 +740,135 @@ export const diagrams = {
       },
     ],
   },
+  gaze: {
+    id: "gaze",
+    alt: "Gaze architecture: when you come back to a locked Mac, frames from the built-in camera go through Apple's Vision and the SFace model on the Mac; two frames in a row must match the face template in your keychain; then a Face ID-style card turns green, Gaze types your saved password into the lock screen's loginwindow, and keeps any new look of you for next time.",
+    playLabel: "Unlock the Mac",
+    labels: [
+      {
+        x: 400,
+        y: 86,
+        text: "You come back to a locked Mac, and it opens when it sees you.",
+        kind: "caption",
+      },
+    ],
+    nodes: [
+      {
+        id: "camera",
+        x: 34,
+        y: 190,
+        w: 150,
+        h: 92,
+        title: "Camera",
+        titleSize: 17,
+        lines: ["built-in · on device"],
+        detail:
+          "When the display wakes, a key is pressed, or a face appears after you looked away, Gaze turns the built-in camera on for up to 10 seconds.",
+      },
+      {
+        id: "vision",
+        x: 236,
+        y: 176,
+        w: 170,
+        h: 120,
+        title: "Vision + SFace",
+        titleSize: 17,
+        lines: ["find · align a face", "128 numbers"],
+        tone: "accent",
+        detail:
+          "Apple's Vision finds the face and its landmarks. Gaze lines it up, and the SFace model on Core ML turns it into 128 numbers that describe who it is.",
+      },
+      {
+        id: "match",
+        x: 462,
+        y: 176,
+        w: 170,
+        h: 120,
+        title: "Match",
+        titleSize: 17,
+        lines: ["2 frames in a row", "vs. your keychain"],
+        detail:
+          "Two frames in a row must be close to the face you enrolled: to your nearest look and to your average face. The template stays in your login keychain.",
+      },
+      {
+        id: "lockscreen",
+        x: 660,
+        y: 190,
+        w: 118,
+        h: 92,
+        title: "Lock screen",
+        lines: ["loginwindow"],
+        detail:
+          "Gaze types your saved password straight into the lock screen's own process, checked by its Apple signature, and presses Return.",
+      },
+      {
+        id: "learning",
+        x: 236,
+        y: 350,
+        w: 170,
+        h: 96,
+        title: "Learning",
+        lines: ["new looks · up to 15"],
+        detail:
+          "After it unlocks, Gaze keeps a look of you it hadn't seen, like glasses or low light. The average face from setup never moves, so it can't drift to someone else.",
+      },
+      {
+        id: "card",
+        x: 462,
+        y: 350,
+        w: 170,
+        h: 96,
+        title: "Card",
+        lines: ["SkyLight · haptics"],
+        detail:
+          "A Face ID-style card above the lock screen, in a private SkyLight space: looking, checking, then a green tick, with Apple Pay's chime and trackpad taps.",
+      },
+    ],
+    edges: [
+      { id: "camera-vision", d: "M184 236 H226", tone: "accent" },
+      { id: "vision-match", d: "M406 236 H452", tone: "accent" },
+      { id: "match-lockscreen", d: "M632 236 H650", tone: "accent" },
+      { id: "match-card", d: "M547 296 V340" },
+      {
+        id: "match-learning",
+        d: "M490 296 V318 H321 V340",
+        tone: "faint",
+        dashed: true,
+      },
+    ],
+    flow: [
+      {
+        node: "camera",
+        caption: "You come back to your locked Mac, and the camera turns on.",
+      },
+      {
+        node: "vision",
+        edges: ["camera-vision"],
+        caption: "Vision finds your face, and SFace turns it into 128 numbers.",
+      },
+      {
+        node: "match",
+        edges: ["vision-match"],
+        caption: "Two frames in a row match the face in your keychain.",
+      },
+      {
+        node: "card",
+        edges: ["match-card"],
+        caption: "The card on the lock screen turns green: Welcome back.",
+      },
+      {
+        node: "lockscreen",
+        edges: ["match-lockscreen"],
+        caption:
+          "Gaze types your password into the lock screen, and the Mac opens.",
+      },
+      {
+        node: "learning",
+        edges: ["match-learning"],
+        caption: "If that look of you was new, Gaze keeps it for next time.",
+      },
+    ],
+  },
 } satisfies Record<string, Diagram>;
 
 export type DiagramId = keyof typeof diagrams;
