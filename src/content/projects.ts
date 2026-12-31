@@ -268,6 +268,35 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: "gaze",
+    name: "Gaze",
+    stack: ["Swift", "Vision", "Core ML"],
+    category: "Mac apps",
+    href: "https://github.com/Abdulbaxit/gaze",
+    tag: "Open source · macOS",
+    visual: { kind: "diagram", diagram: "gaze" },
+    caseStudy: {
+      summary:
+        "A macOS menu-bar app that unlocks the Mac when you look at it: face recognition with the built-in camera, entirely on the Mac, and a Face ID-style card on the lock screen.",
+      role: "Personal project · open source",
+      problem:
+        "Intel MacBooks have no Face ID, so every return to the desk means typing a password or reaching for Touch ID. macOS doesn't let an app add its own unlock method, so face unlock had to recognize you reliably from an ordinary webcam and then type the password at the lock screen safely, without a false match or a key going anywhere else.",
+      built: [
+        "Face recognition on the Mac: Apple's Vision for landmarks and alignment, and the SFace model on Core ML turning each face into 128 numbers",
+        "A matching rule that needs two frames in a row close to both your nearest look and your average face, with an optional blink check against photos",
+        "Adaptive learning that keeps up to 15 new looks, like glasses or low light, without ever moving the average face from setup",
+        "Password typing aimed only at the lock screen's own process, checked by its Apple signature, with the password kept in the login keychain",
+        "A Face ID-style card above the lock screen through a private SkyLight space, with spring animations, Apple Pay's chime and trackpad haptics",
+        "Battery-aware scanning: a few tries after you come back, then the camera rests and the card asks for Touch ID",
+      ],
+      results: [
+        "Recognizes you and opens the Mac in about a second on a 2019 Intel MacBook Pro",
+        "Works in the dark by lighting your face from the screen",
+        "Open source under the MIT licence, with tests and CI",
+      ],
+    },
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
