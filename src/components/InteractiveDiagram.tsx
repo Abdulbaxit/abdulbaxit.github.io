@@ -89,7 +89,7 @@ export function InteractiveDiagram({ diagram }: { diagram: Diagram }) {
   }
 
   return (
-    <div className={`dg${focused ? "is-focused" : ""}`}>
+    <div className={focused ? "dg is-focused" : "dg"}>
       <div className="proj__media proj__media--diagram">
         <svg
           className="dg__svg"
