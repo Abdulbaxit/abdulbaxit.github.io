@@ -1,25 +1,3 @@
-.proj {
-  display: flex;
-  flex-direction: column;
-  border-radius: 0.5rem;
-  overflow: hidden;
-  background: var(--surface-tile);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.05),
-    0 12px 44px rgba(0, 0, 0, 0.08);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-a.proj:hover,
-a.proj:focus-visible {
-  transform: translateY(-5px);
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.06),
-    0 20px 60px rgba(0, 0, 0, 0.12);
-}
-
 .proj__media {
   position: relative;
   flex: 1 0 auto;
@@ -49,27 +27,6 @@ a.proj:focus-visible {
   padding: 5px 11px;
 }
 
-.proj__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 16px 20px 18px;
-  border-top: 1px solid var(--rule);
-}
-
-.proj__name {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-strong);
-}
-
-.proj__stack {
-  margin-top: 4px;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
 .proj__visit {
   flex: none;
   font-size: 13px;
@@ -79,14 +36,139 @@ a.proj:focus-visible {
 }
 
 .proj__visit:hover,
-.proj__visit:focus-visible,
-a.proj:hover .proj__visit {
+.proj__visit:focus-visible {
   color: var(--color-prime);
 }
 
-.proj__actions {
+/* Project cards (Works.tsx). On wide, tall enough screens they stick near
+   the top one after another, so each new card slides up over the last;
+   StackList.tsx shrinks and dims the ones underneath. */
+.stack {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.stack-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--surface-tile);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 -6px 30px -18px rgba(43, 41, 41, 0.3),
+    0 22px 44px -26px rgba(43, 41, 41, 0.4);
+  transform-origin: 50% 0;
+}
+
+.stack-card__text {
   display: flex;
-  flex: none;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.4rem 1.4rem 1.3rem;
+}
+
+.stack-card__cat {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-prime);
+}
+
+.stack-card__name {
+  margin: 0.6rem 0 0.8rem;
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text-strong);
+}
+
+.stack-card__summary {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.stack-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.stack-card__stack li {
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stack-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.stack-card__visual {
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stack-card__visual > *,
+.stack-card__visual .dg > .proj__media {
+  flex: 1 0 auto;
+}
+
+.stack-card__visual .dg {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .stack-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    border-radius: 22px;
+  }
+
+  .stack-card__visual {
+    order: 0;
+  }
+
+  .stack-card__text {
+    padding: 2rem 2rem 1.75rem;
+  }
+
+  .stack-card__name {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 768px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .stack {
+    gap: 0;
+  }
+
+  /* The second selector beats .spotlight-on [data-spotlight] { position: relative }. */
+  .stack > .stack-card,
+  .spotlight-on .stack > .stack-card {
+    position: sticky;
+    top: calc(5.5rem + var(--i) * 10px);
+    margin-bottom: 18vh;
+  }
+
+  .stack > .stack-card:last-child {
+    margin-bottom: 0;
+  }
 }
