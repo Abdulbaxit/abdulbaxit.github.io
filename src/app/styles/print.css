@@ -7,4 +7,11 @@
   .page-bg {
     background: #fff;
   }
+  .minibar {
+    display: none !important;
+  }
+  .medallion-stage.is-flying {
+    position: static !important;
+    transform: none !important;
+  }
 }
