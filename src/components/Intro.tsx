@@ -7,10 +7,12 @@ import {
   COIN,
   INTRO_CLASSES,
   INTRO_CTA_EVENT,
+  INTRO_KEY,
   INTRO_LATE_MS,
   INTRO_STARTED_ATTR,
   TEXT_DELAYS,
   coinFrames,
+  visibleFor,
 } from "@/lib/intro";
 
 const EDGES = Array.from(
@@ -66,11 +68,7 @@ export function Intro() {
     const hero = stage?.closest(".hero");
     const medallion = hero?.querySelector<HTMLElement>(".medallion");
     const tilt = hero?.querySelector<HTMLElement>(".medallion-tilt");
-    const late =
-      performance.now() > INTRO_LATE_MS ||
-      document.visibilityState === "hidden";
     if (
-      late ||
       !stage ||
       !xEl ||
       !yEl ||
@@ -84,11 +82,27 @@ export function Intro() {
       return;
     }
 
+    const shown = () =>
+      visibleFor(
+        performance.getEntriesByType("visibility-state"),
+        performance.now(),
+      );
+    const hidden = document.visibilityState === "hidden";
+    if (!hidden && shown() > INTRO_LATE_MS) {
+      clearAll();
+      return;
+    }
+
+    const timers: number[] = [];
+    const anims: Animation[] = [];
+    let released = false;
+    let done = false;
+
     const block = (e: Event) => e.preventDefault();
     const blockKeys = (e: KeyboardEvent) => {
       if (SCROLL_KEYS.has(e.key)) e.preventDefault();
     };
-    let locked = true;
+    let locked = false;
     const unlock = () => {
       if (!locked) return;
       locked = false;
@@ -96,37 +110,6 @@ export function Intro() {
       window.removeEventListener("touchmove", block);
       window.removeEventListener("keydown", blockKeys);
     };
-    window.addEventListener("wheel", block, { passive: false });
-    window.addEventListener("touchmove", block, { passive: false });
-    window.addEventListener("keydown", blockKeys);
-    window.scrollTo(0, 0);
-
-    const box = medallion.getBoundingClientRect();
-    const size = box.width;
-    const frames = coinFrames({
-      fromX: window.innerWidth / 2,
-      fromY: window.innerHeight / 2,
-      toX: box.left + size / 2,
-      toY: box.top + size / 2,
-      size,
-    });
-    coin.style.setProperty("--size", `${size}px`);
-    shadow.style.width = `${frames.shadowWidth}px`;
-    shadow.style.height = `${frames.shadowHeight}px`;
-    stage.hidden = false;
-    skip.hidden = false;
-
-    const timing = { duration: COIN.total, fill: "forwards" as const };
-    const spin = coin.animate(frames.spin, timing);
-    const anims = [
-      xEl.animate(frames.x, timing),
-      yEl.animate(frames.y, timing),
-      shadow.animate(frames.shadow, timing),
-      spin,
-    ];
-    const timers: number[] = [];
-    let released = false;
-    let done = false;
 
     const release = () => {
       released = true;
@@ -174,15 +157,63 @@ export function Intro() {
       if (e.key === "Escape") skipNow();
     };
 
-    timers.push(
-      window.setTimeout(() => tilt?.classList.add("is-flash"), COIN.flash),
-      window.setTimeout(release, COIN.release),
-    );
-    spin.finished.then(finish, () => {});
-    skip.addEventListener("click", skipNow);
-    window.addEventListener("keydown", onKey);
+    const play = () => {
+      try {
+        sessionStorage.setItem(INTRO_KEY, "1");
+      } catch {
+        // Private mode without storage: the intro may play again, that is all.
+      }
+
+      locked = true;
+      window.addEventListener("wheel", block, { passive: false });
+      window.addEventListener("touchmove", block, { passive: false });
+      window.addEventListener("keydown", blockKeys);
+      window.scrollTo(0, 0);
+
+      const box = medallion.getBoundingClientRect();
+      const size = box.width;
+      const frames = coinFrames({
+        fromX: window.innerWidth / 2,
+        fromY: window.innerHeight / 2,
+        toX: box.left + size / 2,
+        toY: box.top + size / 2,
+        size,
+      });
+      coin.style.setProperty("--size", `${size}px`);
+      shadow.style.width = `${frames.shadowWidth}px`;
+      shadow.style.height = `${frames.shadowHeight}px`;
+      stage.hidden = false;
+      skip.hidden = false;
+
+      const timing = { duration: COIN.total, fill: "forwards" as const };
+      const spin = coin.animate(frames.spin, timing);
+      anims.push(
+        xEl.animate(frames.x, timing),
+        yEl.animate(frames.y, timing),
+        shadow.animate(frames.shadow, timing),
+        spin,
+      );
+      timers.push(
+        window.setTimeout(() => tilt?.classList.add("is-flash"), COIN.flash),
+        window.setTimeout(release, COIN.release),
+      );
+      spin.finished.then(finish, () => {});
+      skip.addEventListener("click", skipNow);
+      window.addEventListener("keydown", onKey);
+    };
+
+    // Opened in a background tab: wait until it is on screen, so the coin
+    // plays when someone is looking.
+    const onShow = () => {
+      if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", onShow);
+      play();
+    };
+    if (hidden) document.addEventListener("visibilitychange", onShow);
+    else play();
 
     return () => {
+      document.removeEventListener("visibilitychange", onShow);
       timers.forEach((t) => window.clearTimeout(t));
       anims.forEach((a) => a.cancel());
       unlock();
