@@ -5,3 +5,36 @@
   line-height: 1.5rem;
   color: var(--text-muted);
 }
+
+/* "Let's talk." fills with red as it scrolls up the screen (LetsTalk.tsx).
+   Without the script it is simply red. */
+.lets {
+  margin-bottom: 4rem;
+}
+
+.lets__title {
+  padding-bottom: 0.08em;
+  font-size: clamp(3.5rem, 11vw, 8.5rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: var(--color-prime);
+}
+
+.lets__title.is-filling {
+  color: transparent;
+  background: linear-gradient(
+    90deg,
+    var(--color-prime) 0 48%,
+    var(--rule) 52% 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.lets__sub {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+}

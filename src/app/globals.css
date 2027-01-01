@@ -5,6 +5,8 @@
 @import "./styles/base.css";
 @import "./styles/shell.css";
 @import "./styles/hero.css";
+@import "./styles/intro.css";
+@import "./styles/minibar.css";
 @import "./styles/contact-disc.css";
 @import "./styles/medallion.css";
 @import "./styles/svg-button.css";

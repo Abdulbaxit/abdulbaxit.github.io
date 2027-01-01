@@ -1,5 +1,7 @@
 import { ContactDisc } from "./ContactDisc";
+import { HeroFly } from "./HeroFly";
 import { HeroName } from "./HeroName";
+import { Intro } from "./Intro";
 import { Medallion } from "./Medallion";
 import { profile } from "@/content/profile";
 
@@ -69,6 +71,9 @@ export function Hero() {
       <div className="hero__figure">
         <Medallion />
       </div>
+
+      <HeroFly />
+      <Intro />
     </header>
   );
 }

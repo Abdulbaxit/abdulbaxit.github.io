@@ -63,21 +63,24 @@ assistants and AI search.
 ## Structure
 
 ```
-Hero          name, role · location, stack, "Email me" disc, portrait;
-              eases away as you scroll (CSS scroll-driven animation)
+Hero          name, role · location, stack, "Email me" disc with a turning
+              text ring, portrait; on the first visit a 3D "ab." coin leaps
+              to the portrait spot and flips into the photo; on scroll the
+              photo flies into a small top bar
 Tool strip    the stack I work with, scrolling under the hero
 Skills        backend / frontend + scroll-assembled illustration
 About me      bento grid: bio, impact figures, location and local time, status, fun fact
 Experience    timeline of roles, current ones highlighted
 Education     degree and final-year project
 Works         project cards with interactive architecture diagrams or
-              looping app sketches (ProjectScene), resume;
-              each card opens a case study at /work/<slug>/
+              looping app sketches (ProjectScene) that stack on scroll,
+              resume; each card opens a case study at /work/<slug>/
 Kind words    recommendations (hidden until there are some)
 Notes         short technical write-ups with read time and a reading
               progress bar; RSS at /feed.xml
 On GitHub     contribution heatmap, rebuilt daily
-Contact       email, links, local time in Lahore
+Contact       "Let's talk." filling with red on scroll, email, links,
+              local time in Lahore
 Dock          floating nav: sections, resume, search, Book a call
 ⌘K menu       search and jump to sections, notes and projects, plus quick actions
 /uses         the hardware, tools and stack I work with
@@ -107,7 +110,11 @@ section title goes through `SectionHeading`.
 Motion (decoding headings, magnetic buttons, the name ripple, count-ups, the
 timeline fill, the card spotlight, the cursor and the theme reveal) lives in
 `PageMotion` and the small client components beside it, which share the
-helpers in `src/lib/motion.ts`. Moving between the home page and a note uses
+helpers in `src/lib/motion.ts`. The coin intro (`Intro`, timings and keyframes
+in `src/lib/intro.ts`) plays once per visit, on the home page at 768px and
+wider; a script in `<head>` decides before the first paint, and Esc or the
+Skip button ends it. The scroll effects (`HeroFly`, `StackList`, `LetsTalk`)
+share `src/lib/scroll-fx.ts`. Moving between the home page and a note uses
 React's `<ViewTransition>` (React 19.3+): the page slides and the note's title
 morphs into place. All of it stands down under `prefers-reduced-motion`.
 

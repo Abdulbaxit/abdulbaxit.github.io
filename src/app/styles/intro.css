@@ -1,0 +1,275 @@
+/* The 3D coin intro (Intro.tsx). It plays only while the head script has put
+   the intro classes on <html>: first visit, home page, wide screen. */
+
+[hidden].intro-stage,
+[hidden].intro-skip {
+  display: none !important;
+}
+
+.intro-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  perspective: 1400px;
+}
+
+.intro-x,
+.intro-y {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.coin {
+  --size: 260px;
+  position: absolute;
+  left: calc(var(--size) / -2);
+  top: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.coin__edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: translateZ(calc(var(--z) * 1px));
+}
+
+.coin__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.coin__face--front {
+  display: grid;
+  place-items: center;
+  transform: translateZ(7px);
+  background: radial-gradient(
+    circle at 35% 28%,
+    #ef6b5f,
+    var(--color-prime) 46%,
+    #cf4437
+  );
+  box-shadow:
+    inset 0 0 0 calc(var(--size) * 0.04) var(--color-prime-soft),
+    inset 0 0 0 calc(var(--size) * 0.052) #cc5449;
+}
+
+.coin__face--front span {
+  font-size: calc(var(--size) * 0.36);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: #fff;
+  transform: translateY(-0.03em);
+}
+
+.coin__face--front em {
+  font-style: normal;
+  color: var(--color-dark);
+}
+
+.coin__face--front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.38),
+    transparent 42%,
+    transparent 70%,
+    rgba(0, 0, 0, 0.12)
+  );
+}
+
+.coin__face--back {
+  transform: rotateY(180deg) translateZ(7px);
+  background: var(--portrait-bg);
+}
+
+.coin__face--back img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.intro-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(43, 41, 41, 0.34),
+    rgba(43, 41, 41, 0)
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.dark .intro-shadow {
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent);
+}
+
+.intro-skip {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface-card);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-strong);
+  cursor: pointer;
+}
+
+.intro-skip kbd {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-raised);
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* While the coin flies: the real photo waits, the hero text waits,
+   the dock and tools strip stay out of sight. */
+.intro-pic .medallion {
+  opacity: 0;
+}
+
+.intro-hold .hero .letter,
+.intro-hold .hero .rise,
+.intro-hold .hero .pop,
+.intro-hold .talk-pulse {
+  animation-play-state: paused;
+}
+
+.intro-hold .dock {
+  transform: translate(-50%, 170%);
+}
+
+.intro-hold .marquee {
+  opacity: 0;
+}
+
+.intro-3d .dock {
+  transition: transform 0.8s var(--ease-out-soft) 1.5s;
+}
+
+.intro-3d .marquee {
+  transition: opacity 0.8s var(--ease-out-soft) 1.7s;
+}
+
+/* After the coin lands: 3D entrances for the hero text. */
+.intro-3d .hero .letter {
+  animation-name: letter-3d;
+  animation-duration: 0.95s;
+  animation-timing-function: cubic-bezier(0.2, 1.25, 0.4, 1);
+  transform-origin: 50% 90%;
+}
+
+@keyframes letter-3d {
+  0% {
+    opacity: 0;
+    transform: perspective(520px) rotateX(-105deg) translateZ(-30px);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.intro-3d .hero .rise {
+  animation-name: rise-3d;
+  animation-duration: 0.85s;
+  transform-origin: 50% 0;
+}
+
+@keyframes rise-3d {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-65deg) translateY(1.2rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.intro-3d .hero .callout {
+  animation-name: swing-in;
+  animation-duration: 1.2s;
+  animation-timing-function: linear;
+  transform-origin: 50% 0;
+}
+
+@keyframes swing-in {
+  0% {
+    opacity: 0;
+    transform: perspective(420px) rotateX(-100deg);
+  }
+  32% {
+    opacity: 1;
+    transform: perspective(420px) rotateX(26deg);
+  }
+  52% {
+    transform: perspective(420px) rotateX(-13deg);
+  }
+  72% {
+    transform: perspective(420px) rotateX(6deg);
+  }
+  88% {
+    transform: perspective(420px) rotateX(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The ring around the photo flashes once as the coin turns into it. */
+.medallion-tilt.is-flash::before {
+  animation: ring-flash 1.4s var(--ease-out-soft) forwards;
+}
+
+@keyframes ring-flash {
+  0% {
+    opacity: 1;
+    scale: 0.97;
+    rotate: 0turn;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.03;
+    rotate: 0.6turn;
+  }
+}
