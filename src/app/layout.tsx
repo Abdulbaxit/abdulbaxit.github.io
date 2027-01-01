@@ -8,6 +8,7 @@ import { PageMotion } from "@/components/PageMotion";
 import { PageViews } from "@/components/PageViews";
 import { CommandMenu } from "@/components/CommandMenu";
 import { themeInitScript } from "@/components/ThemeToggle";
+import { introScript } from "@/lib/intro";
 import { site, asset, absoluteUrl, integrations } from "@/content/site";
 import { profile } from "@/content/profile";
 
@@ -81,6 +82,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <link
           rel="alternate"
           type="application/rss+xml"
