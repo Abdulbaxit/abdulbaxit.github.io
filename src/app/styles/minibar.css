@@ -50,8 +50,15 @@
   }
 }
 
-/* The photo rides above the page while it flies to the bar. */
+/* While the fly runs, the photo's stage is fixed to the screen and placed by
+   its transform (from HeroFly.tsx), riding above the page. The figure keeps
+   its height, so the hero does not move. */
 .medallion-stage.is-flying {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
   z-index: 70;
+  margin: 0;
+  transform-origin: 0 0;
+  will-change: transform;
 }
