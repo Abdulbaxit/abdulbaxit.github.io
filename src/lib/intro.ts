@@ -4,7 +4,8 @@ import { site } from "@/content/site";
 export const INTRO_MEDIA =
   "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
 
-/** sessionStorage key, so the intro plays once per visit. */
+/** sessionStorage key, so the intro plays once per visit. Intro sets it when
+ * the coin actually starts, so a skipped intro can still play on a reload. */
 export const INTRO_KEY = "ab-intro";
 
 /**
@@ -22,10 +23,11 @@ export const INTRO_STARTED_ATTR = "data-intro";
 export const INTRO_CTA_EVENT = "ab:intro-cta";
 
 /** If the Intro component has not started by then, show the page as normal. */
-export const INTRO_FAILSAFE_MS = 2500;
+export const INTRO_FAILSAFE_MS = 3000;
 
-/** Starting later than this (slow load, background tab) skips the intro. */
-export const INTRO_LATE_MS = 1800;
+/** Starting later than this after the page came on screen (a slow load)
+ * skips the intro. A tab opened in the background waits until it is shown. */
+export const INTRO_LATE_MS = 2500;
 
 /** Timings of the coin intro, in ms from its start. */
 export const COIN = {
@@ -54,7 +56,22 @@ const HOME = `${site.basePath}/`;
  * (no #section in the URL, wide screen, motion allowed) it adds the intro
  * classes. If the Intro component never starts, a failsafe removes them.
  */
-export const introScript = `(function(){try{var h=document.documentElement,p=location.pathname,c=${JSON.stringify(INTRO_CLASSES)};if((p===${JSON.stringify(HOME)}||p===${JSON.stringify(`${HOME}index.html`)})&&!location.hash&&matchMedia(${JSON.stringify(INTRO_MEDIA)}).matches&&!sessionStorage.getItem(${JSON.stringify(INTRO_KEY)})){sessionStorage.setItem(${JSON.stringify(INTRO_KEY)},"1");h.classList.add.apply(h.classList,c);setTimeout(function(){if(!h.hasAttribute(${JSON.stringify(INTRO_STARTED_ATTR)}))h.classList.remove.apply(h.classList,c)},${INTRO_FAILSAFE_MS})}}catch(e){}})()`;
+export const introScript = `(function(){try{var h=document.documentElement,p=location.pathname,c=${JSON.stringify(INTRO_CLASSES)};if((p===${JSON.stringify(HOME)}||p===${JSON.stringify(`${HOME}index.html`)})&&!location.hash&&matchMedia(${JSON.stringify(INTRO_MEDIA)}).matches&&!sessionStorage.getItem(${JSON.stringify(INTRO_KEY)})){h.classList.add.apply(h.classList,c);setTimeout(function(){if(!h.hasAttribute(${JSON.stringify(INTRO_STARTED_ATTR)}))h.classList.remove.apply(h.classList,c)},${INTRO_FAILSAFE_MS})}}catch(e){}})()`;
+
+/**
+ * How long the page has been on screen, in ms: since its last "visible"
+ * visibility-state entry, or since it loaded where the browser has none.
+ */
+export function visibleFor(
+  entries: readonly { name: string; startTime: number }[],
+  now: number,
+): number {
+  let since = 0;
+  for (const entry of entries) {
+    if (entry.name === "visible") since = entry.startTime;
+  }
+  return now - since;
+}
 
 export interface CoinGeometry {
   /** Where the coin pops in: the middle of the screen. */

@@ -8,6 +8,7 @@ import {
   TEXT_DELAYS,
   coinFrames,
   introScript,
+  visibleFor,
 } from "./intro";
 
 interface Visit {
@@ -61,10 +62,12 @@ function visit(
 
 describe("introScript", () => {
   it("plays on the first visit to the home page", () => {
-    const home = visit("/");
-    expect(home.playing).toBe(true);
-    expect(home.stored).toBe(true);
+    expect(visit("/").playing).toBe(true);
     expect(visit("/index.html").playing).toBe(true);
+  });
+
+  it("leaves marking the visit as seen to the intro itself", () => {
+    expect(visit("/").stored).toBe(false);
   });
 
   it("plays once per visit", () => {
@@ -92,6 +95,21 @@ describe("introScript", () => {
     home.start();
     home.timers[0].fn();
     expect(home.playing).toBe(true);
+  });
+});
+
+describe("visibleFor", () => {
+  it("counts from when the page last came on screen", () => {
+    const shownLate = [
+      { name: "hidden", startTime: 0 },
+      { name: "visible", startTime: 1800 },
+    ];
+    expect(visibleFor(shownLate, 2000)).toBe(200);
+    expect(visibleFor([{ name: "visible", startTime: 0 }], 900)).toBe(900);
+  });
+
+  it("counts from page load where the browser keeps no entries", () => {
+    expect(visibleFor([], 1200)).toBe(1200);
   });
 });
 
